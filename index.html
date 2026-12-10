@@ -114,15 +114,21 @@ nav .btn{min-height:42px;padding:10px 14px;font-size:.92rem}
 .dark{background:var(--green);color:#e6e9df;border-top:0}
 .dark .kicker{color:#f08a4b}
 .dark p{color:#c3c9bb}
-.flow{display:grid;gap:10px;margin:30px 0 8px;list-style:none}
-.flow li{border:1.5px solid #4c5a4f;border-radius:4px;padding:16px;background:var(--green-2)}
-.flow li.hit{border-color:#f08a4b}
-.flow b{font:700 1.25rem/1.1 var(--head);display:block;color:#fff;text-transform:uppercase;letter-spacing:.02em;margin-bottom:4px}
-.flow span{font-size:.93rem;color:#c3c9bb}
-@media(min-width:860px){.flow{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .cols{display:grid;gap:22px;margin-top:30px}
-@media(min-width:760px){.cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:760px){.cols{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}}
+@media(min-width:1000px){.cols{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .cols h3{color:#fff;margin-bottom:6px}
+
+/* timeline */
+.timeline{list-style:none;border-left:2px solid var(--ink);margin-left:6px}
+.timeline li{position:relative;padding:0 0 26px 26px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li:before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;background:var(--paper);border:2px solid var(--ink);border-radius:50%}
+.timeline li.hit:before{background:var(--orange);border-color:var(--orange)}
+.timeline time{font:700 1.05rem/1 var(--head);letter-spacing:.04em;color:var(--orange-dk);display:block;margin-bottom:4px}
+.timeline p{color:var(--ink-2)}
+.timeline strong{color:var(--ink)}
+@media(min-width:900px){.split.tl{grid-template-columns:.8fr 1.2fr;align-items:start}}
 /* pricing */
 .plans{display:grid;gap:16px;margin-top:30px}
 @media(min-width:860px){.plans{grid-template-columns:repeat(3,1fr)}}
@@ -276,20 +282,33 @@ footer a{color:#e6e8e1}
   <div class="wrap">
     <span class="kicker">How it works</span>
     <h2>Keep your number. We catch the calls you miss.</h2>
-    <p style="margin-top:16px;max-width:40em">Nothing changes on your truck, cards or Google listing. It runs on call forwarding, which every carrier supports.</p>
-    <ol class="flow">
-      <li><b>1. A customer calls you</b><span>On your usual number, same as always.</span></li>
-      <li><b>2. You can't pick up</b><span>You're busy, or it rings out. If you can answer, you just answer like normal.</span></li>
-      <li class="hit"><b>3. Our AI answers</b><span>In your business's name. It gets their name, number, the job and how urgent it is.</span></li>
-      <li class="hit"><b>4. You get a text</b><span>Like the one at the top of this page. Emergencies start with URGENT.</span></li>
-    </ol>
+    <p style="margin-top:16px;max-width:40em">Nothing changes on your truck, cards or Google listing. Your calls still come to you first. The ones you miss forward to your CrewLine line, using call forwarding, which every carrier supports.</p>
     <div class="cols">
+      <div><h3>You still answer first</h3><p>Pick up like normal when you can. Only the calls you miss, or that come in while you're on the line, get forwarded.</p></div>
       <div><h3>Local line, no long distance</h3><p>Missed calls forward to a local 519 or 226 number we set up for you, so forwarding doesn't run up long-distance charges.</p></div>
       <div><h3>We do the setup</h3><p>Tell us your services, hours and service area. We build it, test it, and walk you through turning on forwarding. Usually done within a day.</p></div>
       <div><h3>Off whenever you want</h3><p>Forwarding is turned on and off with a short code from your phone. No contract holding you in.</p></div>
     </div>
   </div>
 </section>
+<section id="steps">
+  <div class="wrap split tl">
+    <div>
+      <span class="kicker">A missed call, start to finish</span>
+      <h2>You're up a tree. Here's what happens.</h2>
+      <p style="margin-top:16px;color:var(--ink-2)">What an afternoon looks like once CrewLine is set up.</p>
+    </div>
+    <ol class="timeline">
+      <li><time>2:41 PM</time><p><strong>Your phone rings.</strong> You're up a tree with a saw running. No way you're answering.</p></li>
+      <li><time>2:41 PM</time><p><strong>It forwards.</strong> After a few rings, your carrier sends the call to your CrewLine line.</p></li>
+      <li class="hit"><time>2:41 PM</time><p><strong>It answers in your name.</strong> "Thanks for calling [your business name], how can I help?"</p></li>
+      <li><time>2:42 PM</time><p><strong>It takes the details.</strong> Name, number, what the job is, where, and how soon. Emergencies get flagged URGENT.</p></li>
+      <li class="hit"><time>2:45 PM</time><p><strong>You get a text.</strong> A few short lines, like the one at the top of the page. No voicemail to listen to.</p></li>
+      <li><time>When you're down</time><p><strong>You call them back</strong> already knowing what they need.</p></li>
+    </ol>
+  </div>
+</section>
+
 <section id="pricing">
   <div class="wrap">
     <span class="kicker">Pricing</span>
