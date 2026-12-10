@@ -43,7 +43,7 @@ section{padding:64px 0;border-top:1px solid var(--line)}
 
 /* top strip + nav */
 .strip{background:var(--green);color:#d9dccf;font-size:.82rem;text-align:center;padding:7px 12px}
-.strip a{color:#fff;font-weight:600}
+.strip a{color:#fff;font-weight:600;white-space:nowrap}
 nav{background:var(--paper);border-bottom:2px solid var(--ink)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
 .logo{font:700 1.6rem/1 var(--head);text-transform:uppercase;text-decoration:none;letter-spacing:.02em;display:flex;align-items:center;gap:9px}
@@ -56,15 +56,26 @@ nav .btn{min-height:42px;padding:10px 14px;font-size:.92rem}
 @media(min-width:860px){.navlinks{display:flex}}
 
 /* hero */
-.hero{padding:44px 0 56px;border-top:0}
-.hero .wrap{display:grid;gap:40px}
-.hero p.lead{font-size:1.12rem;color:var(--ink-2);margin:18px 0 26px;max-width:34em}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
-.hero .ctas .btn{flex:1 1 220px}
-.facts{list-style:none;margin-top:24px;display:grid;gap:8px;font-size:.95rem}
+.hero{padding:36px 0 56px;border-top:0}
+.hero .wrap{display:grid;gap:28px;grid-template-areas:"copy" "demo" "pick" "more"}
+.h-copy{grid-area:copy}.demo{grid-area:demo}.picker{grid-area:pick}.h-more{grid-area:more}
+.hero p.lead{font-size:1.12rem;color:var(--ink-2);margin-top:18px;max-width:34em}
+.demo{background:#fff;border:2px solid var(--orange);border-radius:6px;padding:20px}
+.demo h2{font-size:1.9rem;margin-bottom:6px}
+.demo p{color:var(--ink-2);font-size:.98rem;margin-bottom:16px}
+.demo .btn{width:100%;font-size:1.08rem}
+.demo .num{display:block;text-align:center;font-size:.88rem;color:var(--ink-2);margin-top:10px}
+.demo .num a{font-weight:700;color:var(--ink)}
+.facts{list-style:none;display:grid;gap:8px;font-size:.95rem;margin-bottom:20px}
 .facts li{padding-left:22px;position:relative}
 .facts li:before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;border:2px solid var(--orange);border-radius:1px}
-@media(min-width:900px){.hero .wrap{grid-template-columns:1.1fr .9fr;align-items:center}.hero{padding:72px 0 80px}}
+.h-more .btn{width:100%}
+@media(min-width:600px){.h-more .btn{width:auto}}
+@media(min-width:900px){
+  .hero{padding:60px 0 76px}
+  .hero .wrap{grid-template-columns:1.1fr .9fr;grid-template-areas:"copy pick" "demo pick" "more pick";column-gap:56px;row-gap:24px;align-items:start}
+  .picker{align-self:center}
+}
 
 /* trade picker + text message */
 .picker{background:var(--green);color:#eef0e8;border-radius:6px;padding:18px}
@@ -81,38 +92,37 @@ nav .btn{min-height:42px;padding:10px 14px;font-size:.92rem}
 .bubble .urgent{color:#c0251b;font-weight:700}
 .sample-note{font-size:.78rem;color:#aeb5a6;margin-top:10px}
 
-/* timeline */
+/* missed calls */
 .split{display:grid;gap:36px}
-@media(min-width:900px){.split{grid-template-columns:.8fr 1.2fr}}
-.timeline{list-style:none;border-left:2px solid var(--ink);margin-left:6px}
-.timeline li{position:relative;padding:0 0 26px 26px}
-.timeline li:last-child{padding-bottom:0}
-.timeline li:before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;background:var(--paper);border:2px solid var(--ink);border-radius:50%}
-.timeline li.hit:before{background:var(--orange);border-color:var(--orange)}
-.timeline time{font:700 1.05rem/1 var(--head);letter-spacing:.04em;color:var(--orange-dk);display:block;margin-bottom:4px}
-.timeline p{color:var(--ink-2)}
-.timeline strong{color:var(--ink)}
+@media(min-width:900px){.split{grid-template-columns:1.1fr .9fr;align-items:center;column-gap:56px}}
+.split .txt p{color:var(--ink-2);margin-top:14px;max-width:36em}
+.math{margin-top:22px;border:2px dashed var(--ink-2);border-radius:6px;padding:16px 18px;font-size:.98rem}
+.math b{font:700 1.3rem/1.1 var(--head);text-transform:uppercase;display:block;margin-bottom:4px}
+.recents{background:#fff;border-radius:14px;border:2px solid var(--ink);padding:16px 16px 8px;font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;max-width:400px;width:100%;justify-self:center}
+.recents .rt{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #eee;padding-bottom:10px}
+.recents .rt b{font-size:1.5rem}
+.recents .rt span{font-size:.8rem;color:#c0251b;font-weight:600}
+.recents ul{list-style:none}
+.recents li{display:grid;grid-template-columns:18px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #f0f0f0}
+.recents li:last-child{border-bottom:0}
+.recents li strong{color:#c0251b;font-weight:600;display:block;font-size:.98rem}
+.recents li small{color:#888;font-size:.8rem}
+.recents li time{color:#888;font-size:.85rem}
+.cap{font-size:.85rem;color:var(--ink-2);text-align:center;margin-top:10px}
 
-/* forwarding */
+/* how it works (dark) */
 .dark{background:var(--green);color:#e6e9df;border-top:0}
 .dark .kicker{color:#f08a4b}
 .dark p{color:#c3c9bb}
-.flow{display:grid;gap:10px;margin:30px 0 8px;counter-reset:s}
-.flow div{border:1.5px solid #4c5a4f;border-radius:4px;padding:14px 16px;background:var(--green-2)}
-.flow b{font:700 1.2rem/1.1 var(--head);display:block;color:#fff;text-transform:uppercase;letter-spacing:.02em}
-.flow span{font-size:.92rem;color:#b9c0b0}
-@media(min-width:860px){.flow{grid-template-columns:repeat(4,1fr)}}
+.flow{display:grid;gap:10px;margin:30px 0 8px;list-style:none}
+.flow li{border:1.5px solid #4c5a4f;border-radius:4px;padding:16px;background:var(--green-2)}
+.flow li.hit{border-color:#f08a4b}
+.flow b{font:700 1.25rem/1.1 var(--head);display:block;color:#fff;text-transform:uppercase;letter-spacing:.02em;margin-bottom:4px}
+.flow span{font-size:.93rem;color:#c3c9bb}
+@media(min-width:860px){.flow{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .cols{display:grid;gap:22px;margin-top:30px}
-@media(min-width:760px){.cols{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:760px){.cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .cols h3{color:#fff;margin-bottom:6px}
-
-/* what it does */
-.does{display:grid;gap:0;margin-top:30px;border-top:2px solid var(--ink)}
-.does div{padding:18px 0;border-bottom:1px solid var(--line);display:grid;gap:4px}
-.does h3{font-size:1.3rem}
-.does p{color:var(--ink-2)}
-@media(min-width:760px){.does div{grid-template-columns:260px 1fr;gap:24px}}
-
 /* pricing */
 .plans{display:grid;gap:16px;margin-top:30px}
 @media(min-width:860px){.plans{grid-template-columns:repeat(3,1fr)}}
@@ -176,14 +186,14 @@ footer a{color:#e6e8e1}
 </head>
 <body>
 
-<div class="strip">Built in LaSalle, Ontario &middot; Hear it yourself: <a href="tel:+15753295355">(575) 329-5355</a></div>
+<div class="strip">Built in LaSalle, ON &middot; Try our AI: <a href="tel:+15753295355">(575) 329-5355</a></div>
 
 <nav>
   <div class="wrap">
     <a href="#top" class="logo" id="top" aria-label="CrewLine AI home"><i></i>CrewLine<small>AI</small></a>
     <ul class="navlinks">
+      <li><a href="#demo">Hear the demo</a></li>
       <li><a href="#how">How it works</a></li>
-      <li><a href="#number">Keep your number</a></li>
       <li><a href="#pricing">Pricing</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
@@ -193,23 +203,21 @@ footer a{color:#e6e8e1}
 
 <header class="hero">
   <div class="wrap">
-    <div>
-      <span class="kicker">Phone answering for contractors</span>
-      <h1>You're on the job.<br>We'll get the phone.</h1>
-      <p class="lead">When your crew can't pick up, CrewLine answers in your business's name, day or night, gets the caller's details, and texts them to you in a few short lines. You call back when you're down off the roof.</p>
-      <div class="ctas">
-        <a href="tel:+15753295355" class="btn btn-line">Call the demo line</a>
-        <a href="#start" class="btn btn-main">Get set up free</a>
-      </div>
-      <ul class="facts">
-        <li>Keep your own phone number</li>
-        <li>Free setup. You only pay once it's answering your calls</li>
-        <li>No contracts, 30-day money-back guarantee</li>
-      </ul>
+    <div class="h-copy">
+      <span class="kicker">AI phone answering for contractors</span>
+      <h1>Every missed call is a job you didn't get.</h1>
+      <p class="lead">CrewLine's AI receptionist answers the calls you can't, in your business's name, 24/7. Then it texts you who called and what they need. You keep your own number.</p>
+    </div>
+
+    <div class="demo" id="demo">
+      <h2>Hear it for yourself</h2>
+      <p>Call our AI receptionist and talk to it like a customer would. Ask for a quote, ask about hours, try to trip it up.</p>
+      <a href="tel:+15753295355" class="btn btn-main"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call the demo AI</a>
+      <span class="num"><a href="tel:+15753295355">(575) 329-5355</a> &middot; Free call, no signup, answers 24/7</span>
     </div>
 
     <div class="picker" id="picker">
-      <p class="picker-label">Pick your trade. Here's the text you'd get:</p>
+      <p class="picker-label">After the call, you get a text like this:</p>
       <div class="trades" role="group" aria-label="Choose a trade">
         <button type="button" data-t="tree" aria-pressed="true">Tree service</button>
         <button type="button" data-t="land" aria-pressed="false">Landscaping</button>
@@ -225,62 +233,63 @@ footer a{color:#e6e8e1}
         <div class="bubble" data-msg="roof" hidden><ul><li>Name: Linda M.</li><li>Phone: 519-555-0168</li><li>Service: Shingle repair, small leak</li><li>Details: Shingles blew off in last night's wind, Amherstburg. Drip in the back bedroom. Can send photos.</li></ul></div>
         <div class="bubble" data-msg="hvac" hidden><p class="urgent">URGENT:</p><ul><li>Name: Tom K.</li><li>Phone: 226-555-0121</li><li>Service: No heat</li><li>Details: Furnace quit overnight in Kingsville. Two young kids at home. Any time today.</li></ul></div>
       </div>
-      <p class="sample-note">Sample texts. Names and numbers are made up.</p>
+      <p class="sample-note">Pick a trade to see a different example. Sample texts, names and numbers are made up.</p>
+    </div>
+
+    <div class="h-more">
+      <ul class="facts">
+        <li>Keep your own phone number</li>
+        <li>Free setup. You only pay once it's answering your calls</li>
+        <li>No contracts, 30-day money-back guarantee</li>
+      </ul>
+      <a href="#start" class="btn btn-line">Get set up free</a>
     </div>
   </div>
 </header>
 
-<section id="how">
+<section id="missed">
   <div class="wrap split">
+    <div class="txt">
+      <span class="kicker">Missed calls are missed money</span>
+      <h2>What's on the other end of a missed call</h2>
+      <p>When a caller gets your voicemail, a lot of them don't leave a message. They hang up and call the next company on Google, and you never find out what the job was.</p>
+      <p>That could have been a tree on a garage, a leaking roof, a furnace that quit, or a whole season of lawn care.</p>
+      <div class="math"><b>The math is simple</b>Starter is $97 a month. If it catches one job a month that you would have missed, it has paid for itself. One roof replacement or new furnace covers years of it.</div>
+    </div>
     <div>
-      <span class="kicker">How it works</span>
-      <h2>One missed call, start to finish</h2>
-      <p style="margin-top:16px;color:var(--ink-2)">Most people who get voicemail just call the next company on the list. This is what happens instead.</p>
+      <div class="recents" aria-label="Example phone screen showing five missed calls and no voicemails">
+        <div class="rt"><b>Recents</b><span>5 missed &middot; 0 voicemails</span></div>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c0251b" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M17 7 7 17M7 9v8h8"/></svg><div><strong>519-555-0143</strong><small>Windsor, ON</small></div><time>2:41 PM</time></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c0251b" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M17 7 7 17M7 9v8h8"/></svg><div><strong>226-555-0187</strong><small>Tecumseh, ON</small></div><time>11:02 AM</time></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c0251b" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M17 7 7 17M7 9v8h8"/></svg><div><strong>519-555-0112</strong><small>Windsor, ON</small></div><time>Yesterday</time></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c0251b" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M17 7 7 17M7 9v8h8"/></svg><div><strong>519-555-0168</strong><small>Amherstburg, ON</small></div><time>Yesterday</time></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c0251b" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M17 7 7 17M7 9v8h8"/></svg><div><strong>226-555-0121</strong><small>Kingsville, ON</small></div><time>Tuesday</time></li>
+        </ul>
+      </div>
+      <p class="cap">Your phone after a busy week on site. Which of these were jobs?</p>
     </div>
-    <ol class="timeline">
-      <li><time>2:41 PM</time><p><strong>Your phone rings.</strong> You're up a ladder, under a sink, or running a saw.</p></li>
-      <li><time>2:41 PM</time><p><strong>Your carrier forwards it.</strong> After a few rings, or if you're on another call, it goes to your CrewLine line.</p></li>
-      <li class="hit"><time>2:41 PM</time><p><strong>It answers in your name.</strong> "Thanks for calling [your business name], how can I help?"</p></li>
-      <li><time>2:42 PM</time><p><strong>It takes the details.</strong> Name, number, what the job is, where, and how soon. Emergencies get flagged URGENT.</p></li>
-      <li class="hit"><time>2:45 PM</time><p><strong>You get a text.</strong> A few short lines, like the one above. No voicemail to listen to.</p></li>
-      <li><time>When you're free</time><p><strong>You call them back</strong> already knowing what they need.</p></li>
+  </div>
+</section>
+
+<section id="how" class="dark">
+  <div class="wrap">
+    <span class="kicker">How it works</span>
+    <h2>Keep your number. We catch the calls you miss.</h2>
+    <p style="margin-top:16px;max-width:40em">Nothing changes on your truck, cards or Google listing. It runs on call forwarding, which every carrier supports.</p>
+    <ol class="flow">
+      <li><b>1. A customer calls you</b><span>On your usual number, same as always.</span></li>
+      <li><b>2. You can't pick up</b><span>You're busy, or it rings out. If you can answer, you just answer like normal.</span></li>
+      <li class="hit"><b>3. Our AI answers</b><span>In your business's name. It gets their name, number, the job and how urgent it is.</span></li>
+      <li class="hit"><b>4. You get a text</b><span>Like the one at the top of this page. Emergencies start with URGENT.</span></li>
     </ol>
-  </div>
-</section>
-
-<section id="number" class="dark">
-  <div class="wrap">
-    <span class="kicker">Keep your number</span>
-    <h2>Your number stays on the truck</h2>
-    <p style="margin-top:16px;max-width:40em">No new number to put on your signs, cards or Google listing. We use call forwarding, which every carrier supports.</p>
-    <div class="flow">
-      <div><b>1. Customer calls you</b><span>Same number as always</span></div>
-      <div><b>2. You can't answer</b><span>Busy, or no pickup after a few rings</span></div>
-      <div><b>3. It forwards</b><span>To a local 519 or 226 line we set up for you</span></div>
-      <div><b>4. You get a text</b><span>Caller's details, in a few lines</span></div>
-    </div>
     <div class="cols">
-      <div><h3>You still answer first</h3><p>Pick up like normal when you can. It only steps in when you don't.</p></div>
-      <div><h3>Local line, no long distance</h3><p>Your CrewLine line is a local Canadian number, so forwarding doesn't run up long-distance charges.</p></div>
-      <div><h3>Off whenever you want</h3><p>Forwarding is turned on with a short code from your phone. We walk you through it, and you can turn it off the same way.</p></div>
+      <div><h3>Local line, no long distance</h3><p>Missed calls forward to a local 519 or 226 number we set up for you, so forwarding doesn't run up long-distance charges.</p></div>
+      <div><h3>We do the setup</h3><p>Tell us your services, hours and service area. We build it, test it, and walk you through turning on forwarding. Usually done within a day.</p></div>
+      <div><h3>Off whenever you want</h3><p>Forwarding is turned on and off with a short code from your phone. No contract holding you in.</p></div>
     </div>
   </div>
 </section>
-
-<section id="does">
-  <div class="wrap">
-    <span class="kicker">What you get</span>
-    <h2>Set up for your business, not a script</h2>
-    <div class="does">
-      <div><h3>Answers in your name</h3><p>Your business name, your services, your hours and service area. Callers are talking to "your office," not to us.</p></div>
-      <div><h3>24/7, holidays included</h3><p>Saturday night, Christmas morning, the week everyone's sick. It doesn't take days off.</p></div>
-      <div><h3>Flags emergencies</h3><p>Tree on a house, burst pipe, no heat. Those texts start with URGENT so you see them first.</p></div>
-      <div><h3>Short, readable texts</h3><p>Name, number, the job, and the details that matter. Readable at a glance on the job site.</p></div>
-      <div><h3>We do the setup</h3><p>You tell us about your business. We build it, test it, and help you turn on forwarding. Usually done within a day.</p></div>
-    </div>
-  </div>
-</section>
-
 <section id="pricing">
   <div class="wrap">
     <span class="kicker">Pricing</span>
@@ -335,10 +344,9 @@ footer a{color:#e6e8e1}
     <h2>Straight answers</h2>
     <div class="faq">
       <details><summary>Will callers know it's not a person?</summary><p>Some will, some won't. It speaks naturally and answers as your business, so callers get a helpful, friendly answer instead of a voicemail beep. Either way, they leave their details instead of hanging up and calling someone else.</p></details>
-      <details><summary>Do I need a new phone number?</summary><p>No. You keep your number. Calls you don't answer get forwarded to a local line we set up for you, and you turn forwarding on with a short code from your phone. We walk you through it for your carrier.</p></details>
-      <details><summary>How long does setup take?</summary><p>Usually within a day. We need your business name, services, hours and service area, and we handle the rest. You don't pay anything until it's live.</p></details>
-      <details><summary>What happens with emergencies?</summary><p>It's set up to recognize urgent jobs for your trade, like a tree on a house, a burst pipe, or no heat. Those texts start with URGENT so they stand out.</p></details>
-      <details><summary>Can I change what it says?</summary><p>Yes. The greeting, services, hours and service area are all set for your business, and you can ask us to change them anytime.</p></details>
+      <details><summary>Do I need a new phone number?</summary><p>No. You keep your number, and only the calls you don't answer get forwarded. We walk you through setting it up with your carrier.</p></details>
+      <details><summary>How long does setup take?</summary><p>Usually within a day, and you don't pay anything until it's live.</p></details>
+            <details><summary>Can I change what it says?</summary><p>Yes. The greeting, services, hours and service area are all set for your business, and you can ask us to change them anytime.</p></details>
       <details><summary>What if I want to cancel?</summary><p>There's no contract and no cancellation fee. Let us know and we'll shut it off. If it's within your first 30 days, you get your money back.</p></details>
       <details><summary>What trades is this for?</summary><p>Any business with crews out in the field: tree services, landscaping, plumbing, roofing, HVAC, electrical, fencing, concrete, painting, pest control and more.</p></details>
     </div>
