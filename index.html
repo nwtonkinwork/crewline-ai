@@ -190,6 +190,16 @@ footer .wrap{display:grid;gap:18px}
 footer .logo{color:#fff}
 footer ul{list-style:none;display:grid;gap:6px}
 footer a{color:rgba(255,255,255,.9)}
+
+/* phone: less small grey text */
+@media(max-width:600px){
+  :root{--ink-2:#344054}
+  .m-hide,.who,.terms span,.cap{display:none!important}
+  .terms{gap:10px}
+  section{padding:52px 0}
+  .hero p.lead{font-size:1.06rem}
+  .picker-label,.sample-note,.fine,.demo .num{font-size:.85rem}
+}
 </style>
 </head>
 <body>
@@ -219,9 +229,9 @@ footer a{color:rgba(255,255,255,.9)}
 
     <div class="demo" id="demo">
       <h2>Hear it for yourself</h2>
-      <p>Call our AI receptionist and talk to it like a customer would. Ask for a quote, ask about hours, try to trip it up.</p>
+      <p>Call our AI and talk to it like a customer would. Ask for a quote, try to trip it up.</p>
       <a href="tel:+15484907988" class="btn btn-main"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call the demo AI</a>
-      <span class="num"><a href="tel:+15484907988">(548) 490-7988</a> &middot; Free call, no signup, answers 24/7</span>
+      <span class="num"><a href="tel:+15484907988">(548) 490-7988</a> &middot; Free, 24/7</span>
     </div>
 
     <div class="picker" id="picker">
@@ -241,7 +251,7 @@ footer a{color:rgba(255,255,255,.9)}
         <div class="bubble" data-msg="roof" hidden><ul><li>Name: Linda M.</li><li>Phone: 519-555-0168</li><li>Service: Shingle repair, small leak</li><li>Details: Shingles blew off in last night's wind, Amherstburg. Drip in the back bedroom. Can send photos.</li></ul></div>
         <div class="bubble" data-msg="hvac" hidden><p class="urgent">URGENT:</p><ul><li>Name: Tom K.</li><li>Phone: 226-555-0121</li><li>Service: No heat</li><li>Details: Furnace quit overnight in Kingsville. Two young kids at home. Any time today.</li></ul></div>
       </div>
-      <p class="sample-note">Pick a trade to see a different example. Sample texts, names and numbers are made up.</p>
+      <p class="sample-note">Sample texts. Names and numbers are made up.</p>
     </div>
 
     <div class="h-more">
@@ -261,8 +271,8 @@ footer a{color:rgba(255,255,255,.9)}
       <span class="kicker">Missed calls are missed money</span>
       <h2>What's on the other end of a missed call</h2>
       <p>When a caller gets your voicemail, a lot of them don't leave a message. They hang up and call the next company on Google, and you never find out what the job was.</p>
-      <p>That could have been a tree on a garage, a leaking roof, a furnace that quit, or a whole season of lawn care.</p>
-      <div class="math"><b>The math is simple</b>Starter is $97 a month. If it catches one job a month that you would have missed, it has paid for itself. One roof replacement or new furnace covers years of it.</div>
+      <p class="m-hide">That could have been a tree on a garage, a leaking roof, a furnace that quit, or a whole season of lawn care.</p>
+      <div class="math"><b>The math is simple</b>Starter is $97 a month. Catch one job a month you would have missed, and it has paid for itself.</div>
     </div>
     <div>
       <div class="recents" aria-label="Example phone screen showing five missed calls and no voicemails">
@@ -284,12 +294,12 @@ footer a{color:rgba(255,255,255,.9)}
   <div class="wrap">
     <span class="kicker">How it works</span>
     <h2>Keep your number. We catch the calls you miss.</h2>
-    <p style="margin-top:16px;max-width:40em">Nothing changes on your truck, cards or Google listing. Your calls still come to you first. The ones you miss forward to your CrewLine line, using call forwarding, which every carrier supports.</p>
+    <p style="margin-top:16px;max-width:40em">Nothing changes on your truck, cards or Google listing. It works with call forwarding, which every carrier supports.</p>
     <div class="cols">
-      <div><h3>You still answer first</h3><p>Pick up like normal when you can. Only the calls you miss, or that come in while you're on the line, get forwarded.</p></div>
-      <div><h3>Local line, no long distance</h3><p>Missed calls forward to a local 519 or 226 number we set up for you, so forwarding doesn't run up long-distance charges.</p></div>
-      <div><h3>We do the setup</h3><p>Tell us your services, hours and service area. We build it, test it, and walk you through turning on forwarding. Usually done within a day.</p></div>
-      <div><h3>Off whenever you want</h3><p>Forwarding is turned on and off with a short code from your phone. No contract holding you in.</p></div>
+      <div><h3>You still answer first</h3><p>Only the calls you miss get forwarded.</p></div>
+      <div><h3>Local line, no long distance</h3><p>Calls forward to a local Canadian line, so no long-distance charges.</p></div>
+      <div><h3>We do the setup</h3><p>We build it and walk you through forwarding. Usually done in a day.</p></div>
+      <div><h3>Off whenever you want</h3><p>Turn forwarding off with a short code. No contract.</p></div>
     </div>
   </div>
 </section>
@@ -298,14 +308,14 @@ footer a{color:rgba(255,255,255,.9)}
     <div>
       <span class="kicker">A missed call, start to finish</span>
       <h2>You can't get to the phone. Here's what happens.</h2>
-      <p style="margin-top:16px;color:var(--ink-2)">What an afternoon looks like once CrewLine is set up.</p>
+      <p class="m-hide" style="margin-top:16px;color:var(--ink-2)">What an afternoon looks like once CrewLine is set up.</p>
     </div>
     <ol class="timeline">
-      <li><time>2:41 PM</time><p><strong>Your phone rings.</strong> You're on a roof, giving a quote, loading up at the supplier, or driving between jobs. You can't pick up.</p></li>
-      <li><time>2:41 PM</time><p><strong>It forwards.</strong> After a few rings, your carrier sends the call to your CrewLine line.</p></li>
+      <li><time>2:41 PM</time><p><strong>Your phone rings.</strong> You're on a roof, at a quote, or at the supplier.</p></li>
+      <li><time>2:41 PM</time><p><strong>It forwards.</strong> After a few rings, it goes to your CrewLine line.</p></li>
       <li class="hit"><time>2:41 PM</time><p><strong>It answers in your name.</strong> "Thanks for calling [your business name], how can I help?"</p></li>
-      <li><time>2:42 PM</time><p><strong>It takes the details.</strong> Name, number, what the job is, where, and how soon. Emergencies get flagged URGENT.</p></li>
-      <li class="hit"><time>2:45 PM</time><p><strong>You get a text.</strong> A few short lines, like the one at the top of the page. No voicemail to listen to.</p></li>
+      <li><time>2:42 PM</time><p><strong>It takes the details.</strong> Name, number, the job, where and how soon.</p></li>
+      <li class="hit"><time>2:45 PM</time><p><strong>You get a text.</strong> A few short lines. Emergencies marked URGENT.</p></li>
       <li><time>When you're free</time><p><strong>You call them back</strong> already knowing what they need.</p></li>
     </ol>
   </div>
@@ -352,8 +362,8 @@ footer a{color:rgba(255,255,255,.9)}
     <span class="kicker">Who's behind it</span>
     <h2>A small local business, on purpose</h2>
     <div class="note" style="margin-top:24px">
-      <p>CrewLine is run out of LaSalle, Ontario. I set up every receptionist myself, and when you have a question you deal with me directly, not a support ticket.</p>
-      <p>We're new, so you won't find a wall of reviews here. What I can offer instead: call the demo line and hear it for yourself, pay nothing until yours is live, and take 30 days to decide if it's worth it.</p>
+      <p>CrewLine is run out of LaSalle, Ontario. I set up every receptionist myself, and you deal with me directly.</p>
+      <p>We're new, so there's no wall of reviews here. Instead: call the demo line, pay nothing until yours is live, and take 30 days to decide.</p>
       <p class="sig">Noah<span>Founder, CrewLine AI</span></p>
     </div>
   </div>
@@ -379,12 +389,12 @@ footer a{color:rgba(255,255,255,.9)}
     <div>
       <span class="kicker">Get set up</span>
       <h2>Tell us about your business</h2>
-      <p style="margin-top:16px;color:var(--ink-2)">Fill this in and we'll be in touch within 24 hours to build your receptionist. No charge until it's live and answering your calls.</p>
+      <p style="margin-top:16px;color:var(--ink-2)">We'll be in touch within 24 hours. No charge until it's live.</p>
       <div class="callbox">
         <span class="kicker" style="margin-bottom:4px">Not sure yet?</span>
         Call the demo line and talk to it like a customer would:
         <a class="num" href="tel:+15484907988">(548) 490-7988</a>
-        <span class="fine">Free call, no signup, answers 24/7.</span>
+        <span class="fine m-hide">Free call, no signup, answers 24/7.</span>
       </div>
     </div>
     <div id="formBox">
