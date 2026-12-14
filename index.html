@@ -87,8 +87,9 @@ nav .btn{min-height:42px;padding:10px 14px;font-size:.92rem}
 /* trade picker + text message */
 .picker{background:var(--dark);color:var(--on-dark);border-radius:6px;padding:18px}
 .picker-label{font:600 .78rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--on-dark-2);margin-bottom:10px}
-.trades{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-.trades button{font:600 .88rem/1 var(--body);color:var(--on-dark);background:transparent;border:1.5px solid var(--dark-line);border-radius:3px;padding:9px 11px;cursor:pointer}
+.trades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:16px}
+@media(max-width:350px){.trades{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.trades button{font:600 .88rem/1 var(--body);color:var(--on-dark);background:transparent;border:1.5px solid var(--dark-line);border-radius:3px;padding:11px 4px;cursor:pointer;width:100%;text-align:center;white-space:nowrap}
 .trades button[aria-pressed="true"]{background:var(--on-dark);color:var(--dark);border-color:var(--on-dark)}
 .phone{background:#fff;color:#111;border-radius:14px;padding:14px 14px 18px;font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
 .phone-top{text-align:center;font-size:.75rem;color:#888;border-bottom:1px solid #eee;padding-bottom:10px;margin-bottom:12px}
@@ -260,6 +261,7 @@ footer a{color:rgba(255,255,255,.9)}
         <button type="button" data-t="plumb" aria-pressed="false">Plumbing</button>
         <button type="button" data-t="roof" aria-pressed="false">Roofing</button>
         <button type="button" data-t="hvac" aria-pressed="false">HVAC</button>
+        <button type="button" data-t="elec" aria-pressed="false">Electrical</button>
       </div>
       <div class="phone" aria-live="polite">
         <div class="phone-top"><b>CrewLine</b>Text message &middot; Today 2:42 PM</div>
@@ -268,6 +270,7 @@ footer a{color:rgba(255,255,255,.9)}
         <div class="bubble" data-msg="plumb" hidden><p class="urgent">URGENT:</p><ul><li>Name: Dave R.</li><li>Phone: 519-555-0112</li><li>Service: Burst pipe</li><li>Details: Water coming through the basement ceiling in South Windsor. Main is shut off. Needs someone tonight.</li></ul></div>
         <div class="bubble" data-msg="roof" hidden><ul><li>Name: Linda M.</li><li>Phone: 519-555-0168</li><li>Service: Shingle repair, small leak</li><li>Details: Shingles blew off in last night's wind, Amherstburg. Drip in the back bedroom. Can send photos.</li></ul></div>
         <div class="bubble" data-msg="hvac" hidden><p class="urgent">URGENT:</p><ul><li>Name: Tom K.</li><li>Phone: 226-555-0121</li><li>Service: No heat</li><li>Details: Furnace quit overnight in Kingsville. Two young kids at home. Any time today.</li></ul></div>
+        <div class="bubble" data-msg="elec" hidden><ul><li>Name: Jen P.</li><li>Phone: 519-555-0176</li><li>Service: Outlets not working</li><li>Details: Half the kitchen outlets went dead after a breaker tripped, Lakeshore. Wants someone this week, home after 4.</li></ul></div>
       </div>
       <p class="sample-note">Sample texts. Names and numbers are made up.</p>
     </div>
